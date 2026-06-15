@@ -40,6 +40,8 @@ function show(req, res) {
 
         const reviewSQL = "SELECT * FROM reviews WHERE movie_id = ? "
 
+        console.log("fortunato?")
+
         connection.query(reviewSQL, [id], (err, reviewResults) => {
             if (err) {
                 return res.status(500).json({
@@ -52,7 +54,15 @@ function show(req, res) {
                 film.reviews = reviewResults;
             }
 
-            res.json(film);
+            console.log("fortunato?2")
+
+
+            res.json({
+                ...film,
+                image: req.imagePath + film.image
+            });
+            console.log("fortunato?3")
+
         })
 
     })
