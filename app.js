@@ -3,9 +3,11 @@ const express = require("express")
 const app = express();
 
 const port = process.env.PORT;
+const cors = require("cors")
 
 const filmRouter = require("./routers/filmRouter")
 
+app.use(cors({ origin: process.env.FE_APP }))
 //Middlewares
 const errorsHandler = require("./middlewares/errorsHandler")
 const notFound = require("./middlewares/notFound")

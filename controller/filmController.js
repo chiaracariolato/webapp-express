@@ -11,7 +11,14 @@ function index(req, res) {
             })
         }
 
-        res.json(results)
+        const films = results.map(film => {
+            return {
+                ...film,
+                image: req.imagePath + film.image
+            }
+        })
+
+        res.json(films)
     })
 }
 
